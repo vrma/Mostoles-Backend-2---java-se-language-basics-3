@@ -1,29 +1,5 @@
 void main() {
 	
-	/* El tipo String es inmutable.
-	 * 
-	 * INMUTABLE quiere decir que una vez construido no se puede modificar, como 
-	 * el tipo record, por ejemplo. 
-	 * 
-	 * En la mayoria de las ocasiones utilizar un tipo String es correcto, pero 
-	 * si vamos a realizar algun tipo de operacion de concatenacion de cadenas de
-	 * caracteres, utilizar un tipo String daria como resultado la generacion
-	 * de una gran cantidad de variables temporales que te podria consumir mucha
-	 * memoria en cuyo caso, en lugar de utilizar un tipo String se debe utilizar
-	 * un StringBuilder que si es MUTABLE y no genera variables temporales que 
-	 * agotarian la memoria del equipo */
-	
-	// Utilizamos el JSHELL para ejemplificar
-	
-	// Utilizar el tipo StringBuilder
-	
-	StringBuilder s = new StringBuilder("Victor");
-	
-	s.append(" Rafael");
-	s.append(" Machado");
-	
-	IO.println(s.toString());
-	
 	/**
 	 * Para entender el ejemplo del uso de StringBuilder para concatenar vamos 
 	 * a utilizar una sentencia que explicaremos en profundidad en breve, que es la
@@ -34,11 +10,24 @@ void main() {
 	
 	/* A modo de ejemplo, para entender la sentencia for, vamos a pedir por consola
 	 * que se suministre una palabra y dicha palabra la vamos a ir concatenando
-	 * en una variable de tipo String hasta que se llegue al valor de 10 o la palabra
+	 * en una variable de tipo String hasta que se llegue al valor de 5 o la palabra
 	 * recibida sea EXIT */
 	
+	String palabra = IO.readln("Suministre una palabra, porfa!! ");
+	
+	// IO.println("La palabra suministrada es: " + palabra);
+	
+	String s = "";
+	
+	for (int i = 0; i <= 5; i++) {
+		if (palabra.equals("EXIT"))
+			break;
+		s += palabra + " ";
+		palabra = IO.readln("Suministre otra palabra, porfa!! ");
+	}
 	
 	
+	IO.println("Resultado: " + s);
 }
 
 
